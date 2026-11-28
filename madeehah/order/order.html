@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ร้าน yarnmadii - งานถักไหมพรม</title>
+     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+           font-family: 'Prompt', Tahoma, sans-serif;
+            background: #f5efe6;
+        }
+
+        .box {
+            max-width: 650px;
+            margin: auto;
+            background: #fffdf9;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        h1,
+        h2 {
+            color: #6f4e37;
+        }
+
+        .ig-link {
+            background: #6f4e37;
+            color: white;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        th,
+        td {  
+             padding: 8px;
+            background: #f5efe6;
+        }
+
+       .form-box {
+            background:#f5efe6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        } 
+
+        .text-box,
+        .num-box {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            border: 1px solid #d6c7b2;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #8c6239;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .reset {
+            background: white;
+            color: #8c6239;
+            border: 1px solid #8c6239;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #9c8c7c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>🧶 ร้าน yarnmadii</h1>
+        <a class="ig-link" href="https://www.instagram.com/yarnmadii?cnvx=YmN1dGtpY3A0Y3d4" target="_blank">Instagram
+            ร้าน ↗</a>
+
+        <img src="1.jpg" alt="งานถักไหมพรมร้าน yarnmadii">
+
+        <h2>รายการงานถักและราคา</h2>
+        <table>
+            <tr>
+                <th>สินค้า</th>
+                <th>เวลาถัก</th>
+                <th>ราคา</th>
+            </tr>
+            <tr>
+                <td>พวงกุญแจดอกทานตะวัน</td>
+                <td>1-2 วัน</td>
+                <td>29 ฿</td>
+            </tr>
+            <tr>
+                <td>พวงกุญแจมะเขือเทศ</td>
+                <td>1-2 วัน</td>
+                <td>39 ฿</td>
+            </tr>
+            <tr>
+                <td>พวงกุญแจช่อดอกไม้</td>
+                <td>1-2 วัน</td>
+                <td>59 ฿</td>
+            </tr>
+            <tr>
+                <td>หมวกไหมพรม</td>
+                <td>5-9 วัน</td>
+                <td>199 ฿</td>
+            </tr>
+            <tr>
+                <td>ช่อดอกไหม</td>
+                <td>15-20 วัน</td>
+                <td>699 ฿</td>
+            </tr>
+        </table>
+
+        <div class="form-box">
+            <h2>สั่งทำตามออเดอร์</h2>
+            <form onsubmit="alert('รับออเดอร์เรียบร้อย ขอบคุณค่ะ!'); return false;">
+                <label>ชื่อลูกค้า:</label>
+                <input class="text-box" type="text" placeholder="ระบุชื่อหรือ IG สำหรับติดต่อกลับ" required>
+
+                <label>สีไหมพรมที่ต้องการ:</label>
+                <input class="text-box" type="text" placeholder="เช่น แดง, ชมพูพาสเทล, ฟ้าอ่อน">
+
+                <label>จำนวนที่สั่ง (ชิ้น):</label>
+                <input class="num-box" type="number" min="1" max="99" value="1" required>
+
+                <label>นัดรับ หรือ ส่งพัสดุ:</label>
+                <input class="text-box" type="text" placeholder="เช่น นัดรับ ... หรือ ส่งพัสดุ ที่อยู่ ...">
+                <p><strong>รายการที่สั่ง:</strong></p>
+                <label><input type="checkbox" value="tomato"> พวงกุญแจมะเขือเทศ</label><br>
+                <label><input type="checkbox" value="sunflower"> พวงกุญแจดอกทานตะวัน</label><br>
+                <label><input type="checkbox" value="bouquet-keychain"> พวงกุญแจช่อดอกไม้</label><br>
+                <label><input type="checkbox" value="hat"> หมวกไหมพรม</label><br>
+                <label><input type="checkbox" value="bouquet"> ช่อดอกไหม</label><br><br>
+
+                <button type="submit">ส่งออเดอร์</button>
+                <input class="reset" type="reset" value="ยกเลิก">
+            </form>
+        </div>
+
+        <footer>
+            6720310112 Madeehah Radaeng
+        </footer>
+    </div>
+
+</body>
+
+</html>
