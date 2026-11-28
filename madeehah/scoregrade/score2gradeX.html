@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <title>Score Grade</title>
+    <meta charset="UTF-8">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* ส่วนฟอร์ม */
+        .form-box {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-box h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        /* ปุ่ม */
+        .button-row {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 22px;
+            border-radius: 5px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            background-color: #08a66c;
+        }
+
+        .btn-add:hover {
+            background-color: #078b5b;
+        }
+
+        .btn-clear {
+            background-color: #dc5050;
+        }
+
+        .btn-clear:hover {
+            background-color: #c43d3d;
+        }
+
+        /* หัวข้อ */
+        h3 {
+            margin-top: 25px;
+            color: #333;
+        }
+
+        /* ตาราง */
+        table {
+            font-family: Arial, Helvetica, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+        }
+
+        td,
+        th {
+            border: 1px solid #ddd;
+            padding: 12px 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #08a66c;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f7f7f7;
+        }
+
+        tr:hover {
+            background-color: #eeeeee;
+        }
+
+        /* ปุ่ม Action */
+        .edit-btn,
+        .delete-btn {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        .edit-btn {
+            background-color: #f0ad4e;
+        }
+
+        .delete-btn {
+            background-color: #d9534f;
+        }
+
+        /* Average */
+        .average {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: white;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* ส่วนกราฟ */
+        .chart-section {
+            margin-top: 30px;
+        }
+
+        .charts {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .chart-box {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1;
+            min-width: 350px;
+        }
+
+        .chart-box h4 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 220px;
+            border-bottom: 2px solid #aaa;
+            padding: 20px;
+        }
+
+        .bar {
+            width: 45px;
+            background-color: #08a66c;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px 5px 0 0;
+            min-height: 2px;
+        }
+
+        .bar-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .bar-label {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .form-row {
+                flex-direction: column;
+            }
+
+            .charts {
+                flex-direction: column;
+            }
+
+            .button-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+
+    <script>
+
+        // เก็บข้อมูลนักเรียน
+        let data = [];
+
+        // เพิ่มคะแนน
+        function addScore() {
+
+            // อ่านค่าจาก Input
+            let stid = document.getElementById("stid").value.trim();
+            let sname = document.getElementById("sname").value.trim();
+            let mid = parseFloat(document.getElementById("mid").value) || 0;
+            let fin = parseFloat(document.getElementById("fin").value) || 0;
+
+            // ตรวจสอบ ID และชื่อ
+            if (stid === "" || sname === "") {
+                alert("กรุณากรอก Student ID และ Student Name ให้ครบถ้วน");
+                return;
+            }
+
+            // ตรวจสอบคะแนน
+            if (mid < 0 || fin < 0) {
+                alert("คะแนนต้องไม่ติดลบ");
+                return;
+            }
+
+            // ตรวจสอบ ID ซ้ำ
+            let isDuplicate = data.some(student => student.stid === stid);
+
+            if (isDuplicate) {
+                alert("Student ID นี้มีอยู่ในระบบแล้ว");
+                return;
+            }
+
+            // คำนวณคะแนนรวม
+            let tot = mid + fin;
+
+            // ตัดเกรด
+            let grd = 'E';
+
+            if (tot >= 80)
+                grd = 'A';
+            else if (tot >= 70)
+                grd = 'B';
+            else if (tot >= 60)
+                grd = 'C';
+            else if (tot >= 50)
+                grd = 'D';
+
+            // สร้างข้อมูลนักเรียน
+            let dat = {
+                "stid": stid,
+                "sname": sname,
+                "mid": mid,
+                "fin": fin,
+                "tot": tot,
+                "grd": grd
+            };
+
+            // เพิ่มข้อมูลลง array
+            data.push(dat);
+
+            // ล้างช่องกรอก
+            clearForm();
+
+            // แสดงผล
+            showResult();
+        }
+
+
+        // ล้างช่องกรอก
+        function clearForm() {
+
+            document.getElementById("stid").value = "";
+            document.getElementById("sname").value = "";
+            document.getElementById("mid").value = "";
+            document.getElementById("fin").value = "";
+        }
+
+
+        // ลบข้อมูลทั้งหมด
+        function clearAll() {
+
+            if (data.length === 0) {
+                alert("ยังไม่มีข้อมูลให้ลบ");
+                return;
+            }
+
+            if (confirm("ต้องการลบข้อมูลทั้งหมดหรือไม่?")) {
+
+                data = [];
+
+                showResult();
+            }
+        }
+
+
+        // แสดงผล
+        function showResult() {
+
+            let tbl = "<table>";
+
+            tbl += "<tr>";
+            tbl += "<th>NO</th>";
+            tbl += "<th>ID</th>";
+            tbl += "<th>NAME</th>";
+            tbl += "<th>Midterm</th>";
+            tbl += "<th>Final</th>";
+            tbl += "<th>Total</th>";
+            tbl += "<th>Grade</th>";
+            tbl += "<th>Action</th>";
+            tbl += "</tr>";
+
+            let len = data.length;
+            let sum = 0;
+
+            // วนแสดงข้อมูล
+            for (let i = 0; i < len; i++) {
+
+                tbl += "<tr>";
+
+                tbl += "<td>" + (i + 1) + "</td>";
+
+                tbl += "<td>" +
+                    data[i].stid +
+                    "</td>";
+
+                tbl += "<td>" +
+                    data[i].sname +
+                    "</td>";
+
+                tbl += "<td>" +
+                    data[i].mid.toFixed(2) +
+                    "</td>";
+
+                tbl += "<td>" +
+                    data[i].fin.toFixed(2) +
+                    "</td>";
+
+                tbl += "<td>" +
+                    data[i].tot.toFixed(2) +
+                    "</td>";
+
+                tbl += "<td>" +
+                    data[i].grd +
+                    "</td>";
+
+                tbl += "<td>" +
+                    "<button class='edit-btn' onclick='editScore(" + i + ")'>Edit</button>" +
+                    "<button class='delete-btn' onclick='deleteScore(" + i + ")'>Delete</button>" +
+                    "</td>";
+
+                tbl += "</tr>";
+
+                sum += data[i].tot;
+            }
+
+            tbl += "</table>";
+
+            // ค่าเฉลี่ย
+            let avg = len > 0 ? sum / len : 0;
+
+            let result =
+                tbl +
+                "<div class='average'>" +
+                "Average Total Score = " +
+                avg.toFixed(2) +
+                "</div>";
+
+            // แสดงข้อมูล
+            document.getElementById("rs").innerHTML = result;
+
+            // อัปเดตกราฟ
+            updateChart();
+        }
+
+
+        // ลบข้อมูลทีละคน
+        function deleteScore(index) {
+
+            if (confirm("ต้องการลบนักเรียนคนนี้หรือไม่?")) {
+
+                data.splice(index, 1);
+
+                showResult();
+            }
+        }
+
+
+        // แก้ไขข้อมูล
+        function editScore(index) {
+
+            let student = data[index];
+
+            document.getElementById("stid").value = student.stid;
+            document.getElementById("sname").value = student.sname;
+            document.getElementById("mid").value = student.mid;
+            document.getElementById("fin").value = student.fin;
+
+            // ลบข้อมูลเดิมก่อน
+            data.splice(index, 1);
+
+            showResult();
+
+            // เลื่อนกลับไปด้านบน
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        // อัปเดตกราฟ
+        function updateChart() {
+
+            let gradeCount = {
+                A: 0,
+                B: 0,
+                C: 0,
+                D: 0,
+                E: 0
+            };
+
+            // นับจำนวนแต่ละเกรด
+            for (let i = 0; i < data.length; i++) {
+
+                gradeCount[data[i].grd]++;
+            }
+
+            // หาค่ามากที่สุด
+            let max = Math.max(
+                gradeCount.A,
+                gradeCount.B,
+                gradeCount.C,
+                gradeCount.D,
+                gradeCount.E,
+                1
+            );
+
+            // สร้างกราฟ
+            let chart = "";
+
+            let grades = ["A", "B", "C", "D", "E"];
+
+            for (let i = 0; i < grades.length; i++) {
+
+                let grade = grades[i];
+
+                let count = gradeCount[grade];
+
+                let height = (count / max) * 180;
+
+                chart +=
+                    "<div class='bar-container'>" +
+
+                    "<div class='bar' " +
+                    "style='height:" + height + "px'>" +
+                    count +
+                    "</div>" +
+
+                    "<div class='bar-label'>" +
+                    grade +
+                    "</div>" +
+
+                    "</div>";
+            }
+
+            document.getElementById("gradeChart").innerHTML = chart;
+
+
+            // สร้างข้อความสรุป
+            document.getElementById("gradeSummary").innerHTML =
+                "<p>A = " + gradeCount.A + " คน</p>" +
+                "<p>B = " + gradeCount.B + " คน</p>" +
+                "<p>C = " + gradeCount.C + " คน</p>" +
+                "<p>D = " + gradeCount.D + " คน</p>" +
+                "<p>E = " + gradeCount.E + " คน</p>";
+        }
+
+    </script>
+</head>
+
+
+<body>
+
+    <div class="form-box">
+
+        <h2>Student Score Form</h2>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="stid">Student ID</label>
+                <input type="text" id="stid" name="stid">
+            </div>
+
+            <div class="form-group">
+                <label for="sname">Student Name</label>
+                <input type="text" id="sname" name="sname">
+            </div>
+
+            <div class="form-group">
+                <label for="mid">Midterm</label>
+                <input type="number" id="mid" name="mid" min="0">
+            </div>
+
+            <div class="form-group">
+                <label for="fin">Final</label>
+                <input type="number" id="fin" name="fin" min="0">
+            </div>
+
+        </div>
+
+
+        <div class="button-row">
+
+            <button class="btn btn-add" onclick="addScore()">
+                Add
+            </button>
+
+            <button class="btn btn-clear" onclick="clearAll()">
+                Clear All
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <h3>Grade Table</h3>
+
+    <div id="rs">
+
+        <table>
+
+            <tr>
+                <th>NO</th>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>Midterm</th>
+                <th>Final</th>
+                <th>Total</th>
+                <th>Grade</th>
+                <th>Action</th>
+            </tr>
+
+        </table>
+
+        <div class="average">
+            Average Total Score = 0.00
+        </div>
+
+    </div>
+
+
+    <div class="chart-section">
+
+        <h3>Chart Overview</h3>
+
+        <div class="charts">
+
+            <!-- กราฟแท่ง -->
+            <div class="chart-box">
+
+                <h4>จำนวนตามระดับผลการเรียน (Grade)</h4>
+
+                <div class="bar-chart" id="gradeChart">
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0px">0</div>
+                        <div class="bar-label">A</div>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0px">0</div>
+                        <div class="bar-label">B</div>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0px">0</div>
+                        <div class="bar-label">C</div>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0px">0</div>
+                        <div class="bar-label">D</div>
+                    </div>
+
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0px">0</div>
+                        <div class="bar-label">E</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- สรุปจำนวน -->
+            <div class="chart-box">
+
+                <h4>Grade Overview</h4>
+
+                <div id="gradeSummary">
+
+                    <p>A = 0 คน</p>
+                    <p>B = 0 คน</p>
+                    <p>C = 0 คน</p>
+                    <p>D = 0 คน</p>
+                    <p>E = 0 คน</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        // แสดงกราฟตอนเปิดหน้าเว็บ
+        updateChart();
+    </script>
+
+</body>
+
+</html>

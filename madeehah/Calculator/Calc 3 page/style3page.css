@@ -1,0 +1,331 @@
+:root {
+    --primary-blue: #1a73e8;
+    --primary-blue-hover: #1557b0;
+    --bg-light-blue: #f0f4f9;
+    --card-bg: #ffffff;
+    --text-main: #1f1f1f;
+    --text-sub: #5f6368;
+    --border-color: #e0e2e6;
+    --btn-num-bg: #f8f9fa;
+    --btn-func-bg: #edf2fa;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #dce6f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* กรอบเครื่องคิดเลขจำลองทรงมือถือ */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    height: 720px;
+    background: var(--card-bg);
+    border-radius: 28px;
+    box-shadow: 0 16px 40px rgba(26, 115, 232, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Navigation ด้านบน */
+.top-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 0.8rem 0;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-btn {
+    border: none;
+    background: none;
+    color: var(--text-sub);
+    cursor: pointer;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+.nav-btn.active {
+    color: var(--primary-blue);
+    background: var(--bg-light-blue);
+}
+
+.page-content {
+    display: none;
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.page-content.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Smart Toolbar */
+.smart-toolbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.tool-btn {
+    background: var(--bg-light-blue);
+    border: none;
+    color: var(--primary-blue);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Display Screen */
+.display-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 0.5rem 0.5rem 1rem 0.5rem;
+}
+
+.expression-text {
+    color: var(--text-sub);
+    font-size: 1.1rem;
+    min-height: 1.5rem;
+}
+
+.main-input {
+    font-size: 3rem;
+    color: var(--text-main);
+    font-weight: 400;
+}
+
+/* Panels */
+.history-panel,
+.step-panel {
+    display: none;
+    background: var(--bg-light-blue);
+    border-radius: 12px;
+    padding: 0.8rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 0.4rem;
+}
+
+.history-item {
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--border-color);
+    cursor: pointer;
+}
+
+/* Keypad Grid */
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.keypad-grid button {
+    height: 50px;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.keypad-grid button:active {
+    transform: scale(0.95);
+}
+
+.btn-num {
+    background: var(--btn-num-bg);
+    color: var(--text-main);
+}
+
+.btn-func {
+    background: var(--btn-func-bg);
+    color: var(--primary-blue);
+    font-size: 0.95rem;
+}
+
+.btn-op {
+    background: var(--bg-light-blue);
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+.btn-action {
+    background: #fce8e6;
+    color: #d93025;
+    font-weight: bold;
+}
+
+.btn-equal {
+    background: var(--primary-blue);
+    color: white;
+    font-weight: bold;
+}
+
+/* Sub-nav & Sub-tools */
+.tool-subnav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.subnav-btn {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    background: white;
+    border-radius: 12px;
+    color: var(--text-sub);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.subnav-btn.active {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+
+.subtool-card {
+    display: none;
+}
+
+.subtool-card.active {
+    display: block;
+}
+
+.subtool-card h3 {
+    font-size: 1.1rem;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+/* Forms & Inputs */
+.form-group {
+    margin-bottom: 0.8rem;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    margin-bottom: 0.3rem;
+}
+
+input[type="number"],
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary-blue);
+}
+
+.btn-blue {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+.btn-blue-outline {
+    flex: 1;
+    padding: 10px;
+    background: white;
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.action-btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.8rem;
+}
+
+/* Matrix Inputs Grid */
+.matrix-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.matrix-inputs input {
+    text-align: center;
+    font-weight: bold;
+}
+
+.result-box {
+    background: var(--bg-light-blue);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.stats-grid-result {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    background: var(--bg-light-blue);
+    border-radius: 8px;
+}
+
+.chart-container {
+    margin-top: 1rem;
+    height: 200px;
+}
+

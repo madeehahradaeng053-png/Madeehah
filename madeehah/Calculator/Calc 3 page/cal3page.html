@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Math & Science Calculator</title>
+    <!-- Material Symbols Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <!-- Chart.js สำหรับวาดกราฟดอกเบี้ยทบต้น -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- แถบเมนูด้านบน (Top Bar Navigation) -->
+        <nav class="top-nav">
+            <button class="nav-btn active" onclick="switchPage('page1')" title="Scientific Calculator">
+                <span class="material-symbols-outlined">calculate</span>
+            </button>
+            <button class="nav-btn" onclick="switchPage('page2')" title="Math & CS Tools">
+                <span class="material-symbols-outlined">grid_view</span>
+            </button>
+            <button class="nav-btn" onclick="switchPage('page3')" title="Finance & Investment">
+                <span class="material-symbols-outlined">payments</span>
+            </button>
+        </nav>
+
+        <!-- ================= PAGE 1: SCIENTIFIC CALCULATOR ================= -->
+        <section id="page1" class="page-content active">
+            <!-- แถบเครื่องมือพิเศษ (History & Step-by-Step Toggle) -->
+            <div class="smart-toolbar">
+                <button class="tool-btn" onclick="toggleHistory()"><span
+                        class="material-symbols-outlined">history</span> ประวัติ</button>
+                <button class="tool-btn" id="step-toggle-btn" onclick="toggleStepByStep()"><span
+                        class="material-symbols-outlined">footprint</span> วิธีคิด: OFF</button>
+            </div>
+
+            <!-- หน้าจอแสดงผล -->
+            <div class="display-screen">
+                <div class="expression-text" id="calc-expression"></div>
+                <div class="main-input" id="calc-display">0</div>
+            </div>
+
+            <!-- Panel แสดงประวัติย้อนหลัง (ซ่อนอยู่) -->
+            <div class="history-panel" id="history-panel">
+                <div class="panel-header">
+                    <span>ประวัติการคำนวณ</span>
+                    <button onclick="clearHistory()">ล้าง</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <p class="empty-msg">ยังไม่มีประวัติการคำนวณ</p>
+                </div>
+            </div>
+
+            <!-- Panel แสดงวิธีทำทีละขั้นตอน (ซ่อนอยู่) -->
+            <div class="step-panel" id="step-panel">
+                <strong>ขั้นตอนการคิด (Step-by-Step):</strong>
+                <div id="step-content">-</div>
+            </div>
+
+            <!-- คีย์บอร์ดคำนวณ -->
+            <div class="keypad-grid">
+                <button class="btn-func" onclick="inputFunc('2nd')">2nd</button>
+                <button class="btn-func" onclick="toggleDegRad()" id="deg-btn">deg</button>
+                <button class="btn-func" onclick="inputFunc('sin(')">sin</button>
+                <button class="btn-func" onclick="inputFunc('cos(')">cos</button>
+                <button class="btn-func" onclick="inputFunc('tan(')">tan</button>
+
+                <button class="btn-func" onclick="inputOp('^')">x<sup>y</sup></button>
+                <button class="btn-func" onclick="inputFunc('log(')">log</button>
+                <button class="btn-func" onclick="inputFunc('ln(')">ln</button>
+                <button class="btn-func" onclick="inputChar('(')">(</button>
+                <button class="btn-func" onclick="inputChar(')')">)</button>
+
+                <button class="btn-func" onclick="inputSqrt()">√x</button>
+                <button class="btn-action" onclick="clearAll()">AC</button>
+                <button class="btn-action" onclick="deleteLast()"><span
+                        class="material-symbols-outlined">backspace</span></button>
+                <button class="btn-func" onclick="inputOp('%')">%</button>
+                <button class="btn-op" onclick="inputOp('÷')">÷</button>
+
+                <button class="btn-func" onclick="inputFactorial()">x!</button>
+                <button class="btn-num" onclick="inputChar('7')">7</button>
+                <button class="btn-num" onclick="inputChar('8')">8</button>
+                <button class="btn-num" onclick="inputChar('9')">9</button>
+                <button class="btn-op" onclick="inputOp('×')">×</button>
+
+                <button class="btn-func" onclick="inputReciprocal()">1/x</button>
+                <button class="btn-num" onclick="inputChar('4')">4</button>
+                <button class="btn-num" onclick="inputChar('5')">5</button>
+                <button class="btn-num" onclick="inputChar('6')">6</button>
+                <button class="btn-op" onclick="inputOp('-')">-</button>
+
+                <button class="btn-func" onclick="inputChar('π')">π</button>
+                <button class="btn-num" onclick="inputChar('1')">1</button>
+                <button class="btn-num" onclick="inputChar('2')">2</button>
+                <button class="btn-num" onclick="inputChar('3')">3</button>
+                <button class="btn-op" onclick="inputOp('+')">+</button>
+
+                <button class="btn-func" onclick="inputChar('e')">e</button>
+                <button class="btn-num" onclick="inputChar('0')">0</button>
+                <button class="btn-num" onclick="inputChar('.')">.</button>
+                <button class="btn-equal" onclick="calculateResult()">=</button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: MATH & CS TOOLS ================= -->
+        <section id="page2" class="page-content">
+            <div class="tool-subnav">
+                <button class="subnav-btn active" onclick="switchSubTool('matrix')">Matrix</button>
+                <button class="subnav-btn" onclick="switchSubTool('stats')">Statistics</button>
+            </div>
+
+            <!-- Matrix Tool -->
+            <div id="tool-matrix" class="subtool-card active">
+                <h3>Matrix Calculator (2x2)</h3>
+                <div class="matrix-inputs">
+                    <input type="number" id="m00" value="4"> <input type="number" id="m01" value="2">
+                    <input type="number" id="m10" value="1"> <input type="number" id="m11" value="3">
+                </div>
+                <div class="action-btn-group">
+                    <button class="btn-blue" onclick="calcDet()">Find Det</button>
+                    <button class="btn-blue-outline" onclick="calcTranspose()">Transpose</button>
+                    <button class="btn-blue-outline" onclick="calcInverse()">Inverse</button>
+                </div>
+                <div class="result-box" id="matrix-result">
+                    <p>เลือกการคำนวณด้านบนเพื่อแสดงผล</p>
+                </div>
+            </div>
+
+            <!-- Statistics Tool -->
+            <div id="tool-stats" class="subtool-card">
+                <h3>Statistics Calculator</h3>
+                <label>กรอกชุดข้อมูล (ใช้เครื่องหมาย , คั่น):</label>
+                <input type="text" id="stats-input" placeholder="เช่น 10, 20, 30, 40, 50"
+                    value="12, 15, 18, 15, 20, 25">
+                <button class="btn-blue" onclick="calcStats()">คำนวณค่าสถิติ</button>
+
+                <div class="stats-grid-result" id="stats-result" style="display:none;">
+                    <div class="stat-item"><span>Mean (ค่าเฉลี่ย):</span> <strong id="st-mean">-</strong></div>
+                    <div class="stat-item"><span>Median (มัธยฐาน):</span> <strong id="st-median">-</strong></div>
+                    <div class="stat-item"><span>Mode (ฐานนิยม):</span> <strong id="st-mode">-</strong></div>
+                    <div class="stat-item"><span>Std Dev (SD):</span> <strong id="st-sd">-</strong></div>
+                    <div class="stat-item"><span>Variance (ความแปรปรวน):</span> <strong id="st-var">-</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: FINANCE & INVESTMENT ================= -->
+        <section id="page3" class="page-content">
+            <div class="tool-subnav">
+                <button class="subnav-btn active" onclick="switchFinanceTool('compound')">Compound Interest</button>
+                <button class="subnav-btn" onclick="switchFinanceTool('inflation')">Inflation</button>
+            </div>
+
+            <!-- Compound Interest Tool -->
+            <div id="tool-compound" class="subtool-card active">
+                <h3>ดอกเบี้ยทบต้น</h3>
+                <div class="form-group">
+                    <label>เงินต้นเริ่มต้น (บาท):</label>
+                    <input type="number" id="ci-principal" value="10000">
+                </div>
+                <div class="form-group">
+                    <label>อัตราดอกเบี้ยต่อปี (%):</label>
+                    <input type="number" id="ci-rate" value="5" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label>ระยะเวลา (ปี):</label>
+                    <input type="number" id="ci-years" value="10">
+                </div>
+                <button class="btn-blue" onclick="calcCompoundInterest()">คำนวณผลตอบแทน</button>
+
+                <div class="chart-container">
+                    <canvas id="compoundChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Inflation Tool -->
+            <div id="tool-inflation" class="subtool-card">
+                <h3>คำนวณเงินเฟ้อ (Purchasing Power)</h3>
+                <div class="form-group">
+                    <label>จำนวนเงินปัจจุบัน (บาท):</label>
+                    <input type="number" id="inf-amount" value="100000">
+                </div>
+                <div class="form-group">
+                    <label>อัตราเงินเฟ้อต่อปีโดยประมาณ (%):</label>
+                    <input type="number" id="inf-rate" value="3" step="0.1">
+                </div>
