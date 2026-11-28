@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMARTCALC.</title>
+    <!-- Material Symbols Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="shortcut icon" href="icon.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- แถบเมนูด้านบน -->
+        <nav class="top-nav">
+            <button class="nav-btn active" onclick="switchPage('page1')" title="Scientific Calculator">
+                <span class="material-symbols-outlined">calculate</span>
+            </button>
+            <button class="nav-btn" onclick="switchPage('page2')" title="Matrix Tool">
+                <span class="material-symbols-outlined">grid_view</span>
+            </button>
+        </nav>
+
+        <!-- ================= PAGE 1: SCIENTIFIC CALCULATOR ================= -->
+        <section id="page1" class="page-content active">
+            <!-- แถบเครื่องมือพิเศษ -->
+            <div class="smart-toolbar">
+                <button class="tool-btn" onclick="toggleHistory()">
+                    <span class="material-symbols-outlined">history</span> ประวัติ
+                </button>
+                <button class="tool-btn" id="step-toggle-btn" onclick="toggleStepByStep()">
+                    <span class="material-symbols-outlined">footprint</span> วิธีคิด: OFF
+                </button>
+            </div>
+
+            <!-- หน้าจอแสดงผล -->
+            <div class="display-screen">
+                <div class="expression-text" id="calc-expression"></div>
+                <div class="main-input" id="calc-display">0</div>
+            </div>
+
+            <!-- Panel แสดงประวัติย้อนหลัง -->
+            <div class="history-panel" id="history-panel">
+                <div class="panel-header">
+                    <span>ประวัติการคำนวณ</span>
+                    <button onclick="clearHistory()">ล้าง</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <p class="empty-msg">ยังไม่มีประวัติการคำนวณ</p>
+                </div>
+            </div>
+
+            <!-- Panel แสดงวิธีทำทีละขั้นตอน -->
+            <div class="step-panel" id="step-panel">
+                <strong>ขั้นตอนการคิด (Step-by-Step):</strong>
+                <div id="step-content">-</div>
+            </div>
+
+            <!-- คีย์บอร์ดคำนวณ -->
+            <div class="keypad-grid">
+                <button class="btn-func" onclick="toggle2nd()">2nd</button>
+                <button class="btn-func" onclick="toggleDegRad()" id="deg-btn">deg</button>
+                <button class="btn-func" onclick="inputFunc('sin(')">sin</button>
+                <button class="btn-func" onclick="inputFunc('cos(')">cos</button>
+                <button class="btn-func" onclick="inputFunc('tan(')">tan</button>
+
+                <button class="btn-func" onclick="inputOp('^')">x<sup>y</sup></button>
+                <button class="btn-func" onclick="inputFunc('log(')">log</button>
+                <button class="btn-func" onclick="inputFunc('ln(')">ln</button>
+                <button class="btn-func" onclick="inputChar('(')">(</button>
+                <button class="btn-func" onclick="inputChar(')')">)</button>
+
+                <button class="btn-func" onclick="inputSqrt()">√x</button>
+                <button class="btn-action" onclick="clearAll()">AC</button>
+                <button class="btn-action" onclick="deleteLast()"><span
+                        class="material-symbols-outlined">backspace</span></button>
+                <button class="btn-func" onclick="inputOp('%')">%</button>
+                <button class="btn-op" onclick="inputOp('÷')">÷</button>
+
+                <button class="btn-func" onclick="inputFactorial()">x!</button>
+                <button class="btn-num" onclick="inputChar('7')">7</button>
+                <button class="btn-num" onclick="inputChar('8')">8</button>
+                <button class="btn-num" onclick="inputChar('9')">9</button>
+                <button class="btn-op" onclick="inputOp('×')">×</button>
+
+                <button class="btn-func" onclick="inputReciprocal()">1/x</button>
+                <button class="btn-num" onclick="inputChar('4')">4</button>
+                <button class="btn-num" onclick="inputChar('5')">5</button>
+                <button class="btn-num" onclick="inputChar('6')">6</button>
+                <button class="btn-op" onclick="inputOp('-')">-</button>
+
+                <button class="btn-func" onclick="inputChar('π')">π</button>
+                <button class="btn-num" onclick="inputChar('1')">1</button>
+                <button class="btn-num" onclick="inputChar('2')">2</button>
+                <button class="btn-num" onclick="inputChar('3')">3</button>
+                <button class="btn-op" onclick="inputOp('+')">+</button>
+
+                <button class="btn-func" onclick="inputChar('e')">e</button>
+                <button class="btn-num" onclick="inputChar('0')">0</button>
+                <button class="btn-num" onclick="inputChar('.')">.</button>
+                <button class="btn-equal" onclick="calculateResult()" style="grid-column: span 2;">=</button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: MATRIX TOOL ================= -->
+        <section id="page2" class="page-content">
+            <div id="tool-matrix" class="subtool-card active">
+                <h3>Matrix Calculator (2x2)</h3>
+                <div class="matrix-inputs">
+                    <input type="number" id="m00" value="4"> <input type="number" id="m01" value="2">
+                    <input type="number" id="m10" value="1"> <input type="number" id="m11" value="3">
+                </div>
+                <div class="action-btn-group">
+                    <button class="btn-blue" onclick="calcDet()">Find Det</button>
+                    <button class="btn-blue-outline" onclick="calcTranspose()">Transpose</button>
+                    <button class="btn-blue-outline" onclick="calcInverse()">Inverse</button>
+                </div>
+                <div class="result-box" id="matrix-result">
+                    <p>เลือกการคำนวณด้านบนเพื่อแสดงผล</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Copyright &copy; 2026 By 
+        Arina Radaeng 6720310024 |
+        Madeehah Radaeng 6720310112</p>
+    </footer>
+</body>
+
+
+</html>

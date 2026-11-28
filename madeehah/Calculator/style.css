@@ -1,0 +1,377 @@
+:root {
+    --primary-blue: #1a73e8;
+    --primary-blue-hover: #1557b0;
+    --bg-light-blue: #f0f4f9;
+    --card-bg: #ffffff;
+    --text-main: #1f1f1f;
+    --text-sub: #5f6368;
+    --border-color: #e0e2e6;
+    --btn-num-bg: #f8f9fa;
+    --btn-func-bg: #edf2fa;
+    --danger-red: #d93025;
+    --danger-bg: #fce8e6;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #dce6f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 16px;
+}
+
+footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #adb2b8;
+    color: white;
+}
+
+/* กรอบเครื่องคิดเลขจำลองทรงมือถือ */
+.app-container {
+    width: 100%;
+    max-width: 440px;
+    height: 720px;
+    max-height: 94vh;
+    background: var(--card-bg);
+    border-radius: 28px;
+    box-shadow: 0 16px 40px rgba(26, 115, 232, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Navigation ด้านบน (Page 1 & Page 2) */
+.top-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 0.6rem 0;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.nav-btn {
+    border: none;
+    background: none;
+    color: var(--text-sub);
+    cursor: pointer;
+    padding: 8px 36px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn.active {
+    color: var(--primary-blue);
+    background: var(--bg-light-blue);
+}
+
+.page-content {
+    display: none;
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.page-content.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Smart Toolbar (ปุ่มประวัติ & ปุ่มวิธีคิด) */
+.smart-toolbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    flex-shrink: 0;
+}
+
+.tool-btn {
+    background: var(--bg-light-blue);
+    border: none;
+    color: var(--primary-blue);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.2s;
+}
+
+.tool-btn:hover {
+    background: #e2ecf8;
+}
+
+/* หน้าจอแสดงผลตัวเลข */
+.display-screen {
+    flex: 1;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 0.4rem 0.5rem 0.8rem 0.5rem;
+    overflow: hidden;
+}
+
+.expression-text {
+    color: var(--text-sub);
+    font-size: 1rem;
+    min-height: 1.4rem;
+    word-break: break-all;
+    text-align: right;
+}
+
+.main-input {
+    font-size: 2.6rem;
+    color: var(--text-main);
+    font-weight: 400;
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.main-input::-webkit-scrollbar {
+    display: none;
+}
+
+/* Panel แสดงประวัติและวิธีทำ */
+.history-panel,
+.step-panel {
+    display: none;
+    background: var(--bg-light-blue);
+    border-radius: 12px;
+    padding: 0.8rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    max-height: 140px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 0.4rem;
+}
+
+.panel-header button {
+    background: none;
+    border: none;
+    color: var(--danger-red);
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-bottom: 1px dashed var(--border-color);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.15s;
+}
+
+.history-item:hover {
+    background: #e2ecf8;
+}
+
+.history-item span {
+    color: var(--text-sub);
+}
+
+.history-item strong {
+    color: var(--primary-blue);
+}
+
+.empty-msg {
+    color: var(--text-sub);
+    text-align: center;
+    padding: 8px 0;
+}
+
+/* แป้นพิมพ์เครื่องคิดเลข (Keypad Grid) */
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.keypad-grid button {
+    height: 48px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.05s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.keypad-grid button:active {
+    transform: scale(0.94);
+}
+
+.btn-num {
+    background: var(--btn-num-bg);
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.btn-num:hover {
+    background: #eef0f2;
+}
+
+.btn-func {
+    background: var(--btn-func-bg);
+    color: var(--primary-blue);
+    font-size: 0.9rem;
+}
+
+.btn-func:hover {
+    background: #e0e9f6;
+}
+
+.btn-op {
+    background: var(--bg-light-blue);
+    color: var(--primary-blue);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.btn-op:hover {
+    background: #e0ebf8;
+}
+
+.btn-action {
+    background: var(--danger-bg);
+    color: var(--danger-red);
+    font-weight: bold;
+}
+
+.btn-action:hover {
+    background: #fad2cf;
+}
+
+.btn-equal {
+    background: var(--primary-blue);
+    color: white;
+    font-weight: bold;
+}
+
+.btn-equal:hover {
+    background: var(--primary-blue-hover);
+}
+
+/* ================= PAGE 2: MATRIX TOOL ================= */
+.subtool-card {
+    display: block;
+}
+
+.subtool-card h3 {
+    font-size: 1.1rem;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+.matrix-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 0.8rem;
+}
+
+.matrix-inputs input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: bold;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.matrix-inputs input:focus {
+    border-color: var(--primary-blue);
+}
+
+.action-btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.5rem;
+}
+
+.btn-blue {
+    flex: 1;
+    padding: 10px;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-blue:hover {
+    background: var(--primary-blue-hover);
+}
+
+.btn-blue-outline {
+    flex: 1;
+    padding: 10px;
+    background: white;
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-blue-outline:hover {
+    background: var(--bg-light-blue);
+}
+
+.result-box {
+    background: var(--bg-light-blue);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    line-height: 1.6;
+    border: 1px solid var(--border-color);
+}
